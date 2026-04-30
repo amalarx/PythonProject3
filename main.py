@@ -3,9 +3,7 @@ import csv
 import json
 
 
-# =========================
-# FileManager
-# =========================
+
 class FileManager:
     def __init__(self, filename):
         self.filename = filename
@@ -30,9 +28,6 @@ class FileManager:
             print("Output folder already exists:", folder)
 
 
-# =========================
-# DataLoader
-# =========================
 class DataLoader:
     def __init__(self, filename):
         self.filename = filename
@@ -66,9 +61,7 @@ class DataLoader:
         print("------------------------------")
 
 
-# =========================
-# DataAnalyser (Variant B)
-# =========================
+
 class DataAnalyser:
     def __init__(self, students):
         self.students = students
@@ -81,7 +74,7 @@ class DataAnalyser:
             country = s['country']
             country_counts[country] = country_counts.get(country, 0) + 1
 
-        # сортировка: сначала по количеству, потом по названию
+
         sorted_countries = sorted(
             country_counts.items(),
             key=lambda x: (-x[1], x[0])
@@ -115,21 +108,21 @@ class DataAnalyser:
 
         print("------------------------------")
 
-    # Practice 5 часть
+
     def lambda_map_filter(self):
         print("\n------------------------------")
         print("Lambda / Map / Filter")
         print("------------------------------")
 
-        # filter: GPA > 3.5
+
         high_gpa = list(filter(lambda s: float(s['GPA']) > 3.5, self.students))
         print("Students with GPA > 3.5 :", len(high_gpa))
 
-        # map: все GPA
+
         gpa_values = list(map(lambda s: float(s['GPA']), self.students))
         print("GPA values (first 5) :", gpa_values[:5])
 
-        # filter: attendance > 90 (с обработкой ошибок)
+
         good_attendance = []
 
         for s in self.students:
@@ -143,9 +136,7 @@ class DataAnalyser:
         print("------------------------------")
 
 
-# =========================
-# ResultSaver
-# =========================
+
 class ResultSaver:
     def __init__(self, result, output_path):
         self.result = result
@@ -162,9 +153,7 @@ class ResultSaver:
             print("Error saving file:", e)
 
 
-# =========================
-# MAIN (без логики!)
-# =========================
+
 def main():
     fm = FileManager("data/students.csv")
 
@@ -186,7 +175,7 @@ def main():
     saver = ResultSaver(analyser.result, "output/result.json")
     saver.save_json()
 
-    # тест ошибки (Practice 5)
+
     print("\nTesting error handling:")
     wrong_loader = DataLoader("wrong_file.csv")
     wrong_loader.load()
